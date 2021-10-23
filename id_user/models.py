@@ -29,7 +29,7 @@ class PersonalInformation (models.Model):
     birth_date = models.DateField()
     contact_number = models.CharField(max_length=11)
 
-    blood_type = models.CharField(max_length=5)
+    blood_type = models.CharField(max_length=5, blank=True, null=True)
     circle_name = models.CharField(max_length=255)
     legion = models.CharField(max_length=255)
     designation = models.CharField(max_length=255)
