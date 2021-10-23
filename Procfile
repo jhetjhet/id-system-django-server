@@ -1,0 +1,1 @@
+web: gunicorn id_system_django_server.wsgi --log-file -

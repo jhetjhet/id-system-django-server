@@ -1,0 +1,5 @@
+db.sqlite3
+media/
+static/
+__pycache__/
+Procfile.windows

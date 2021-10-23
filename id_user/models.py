@@ -1,0 +1,44 @@
+import uuid
+from django.db import models
+from uuid import uuid4
+from os.path import splitext
+
+class IDUser (models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
+    personal_info = models.OneToOneField('PersonalInformation', on_delete=models.CASCADE)
+    emergency_info = models.OneToOneField('EmergencyInformation', on_delete=models.CASCADE)
+
+def id_photo_save_loc(instance, filename):
+    _, ext = splitext(filename)
+    return '{0}/photos/id{1}'.format(f'{instance.folder_name}', ext)
+def sig_photo_save_loc(instance, filename):
+    _, ext = splitext(filename)
+    return '{0}/photos/signature{1}'.format(f'{instance.folder_name}', ext)
+class PersonalInformation (models.Model):
+
+    def __init__(self, *args, **kwargs):
+        self.folder_name = uuid4()
+        super().__init__(*args, **kwargs)
+
+    photo = models.ImageField(upload_to=id_photo_save_loc)
+    signature = models.ImageField(upload_to=sig_photo_save_loc)
+    first_name = models.CharField(max_length=255)
+    last_name = models.CharField(max_length=255)
+    middle_name = models.CharField(max_length=255)
+    address = models.TextField()
+    birth_date = models.DateField()
+    contact_number = models.CharField(max_length=11)
+
+    blood_type = models.CharField(max_length=5)
+    circle_name = models.CharField(max_length=255)
+    legion = models.CharField(max_length=255)
+    designation = models.CharField(max_length=255)
+    sss_number = models.CharField(max_length=255)
+    tin_number = models.CharField(max_length=255)
+    philhealth_number = models.CharField(max_length=255)
+
+
+class EmergencyInformation (models.Model):
+    contact_person = models.CharField(max_length=255)
+    contact_person_number = models.CharField(max_length=11)
+    contact_person_address = models.TextField()
