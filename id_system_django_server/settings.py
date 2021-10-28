@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     # installed
     'corsheaders',
     'rest_framework',
+    'storages',
 
     # app
     'id_user.apps.IdUserConfig',
@@ -145,8 +146,18 @@ STATICFILES_DIRS = [
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # MEDIA FILES CONFIG
-MEDIA_ROOT = Path.joinpath(BASE_DIR, 'media')
-MEDIA_URL = '/media/'
+# MEDIA_ROOT = Path.joinpath(BASE_DIR, 'media')
+# MEDIA_URL = '/media/'
+
+
+# AWS S3 CONFIGS
+# django-storages configs
+# https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html
+DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+
+AWS_ACCESS_KEY_ID = 'REMOVEDZMILSNV4DFPLOXZG'
+AWS_SECRET_ACCESS_KEY = 'iZudFMtqQvHHjlxymZmdwUxPLVjZehDAOpGTtAXW'
+AWS_STORAGE_BUCKET_NAME = 'id-system-storage'
 
 
 # Activate Django-Heroku.
