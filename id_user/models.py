@@ -10,10 +10,10 @@ class IDUser (models.Model):
 
 def id_photo_save_loc(instance, filename):
     _, ext = splitext(filename)
-    return '{0}/photos/id{1}'.format(f'{instance.folder_name}', ext)
+    return 'media/{0}/photos/id{1}'.format(f'{instance.folder_name}', ext)
 def sig_photo_save_loc(instance, filename):
     _, ext = splitext(filename)
-    return '{0}/photos/signature{1}'.format(f'{instance.folder_name}', ext)
+    return 'media/{0}/photos/signature{1}'.format(f'{instance.folder_name}', ext)
 class PersonalInformation (models.Model):
 
     def __init__(self, *args, **kwargs):
