@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/3.2/ref/settings/
 """
 
 from pathlib import Path
-# import environ
+import environ
 import django_heroku
 
 
@@ -19,8 +19,8 @@ import django_heroku
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # init environment variable
-# env = environ.Env()
-# environ.Env.read_env()
+env = environ.Env()
+environ.Env.read_env()
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
@@ -29,7 +29,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-s%bg=9#7a6bz+6gh@ncxt$%e+_#17dzzevxz0spxhoh7diubgu'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True#env('DEBUG')
+DEBUG = False#env('DEBUG')
 
 ALLOWED_HOSTS = ['fraternaleagleph.herokuapp', 'localhost', '127.0.0.1']
 CORS_ALLOW_ALL_ORIGINS = True
@@ -155,9 +155,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html
 DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
 
-AWS_ACCESS_KEY_ID = 'REMOVEDZMILSNV4DFPLOXZG'
-AWS_SECRET_ACCESS_KEY = 'iZudFMtqQvHHjlxymZmdwUxPLVjZehDAOpGTtAXW'
-AWS_STORAGE_BUCKET_NAME = 'id-system-storage'
+AWS_ACCESS_KEY_ID = env('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = env('AWS_SECRET_ACCESS_KEY')
+AWS_STORAGE_BUCKET_NAME = env('AWS_STORAGE_BUCKET_NAME')
 
 
 # Activate Django-Heroku.
