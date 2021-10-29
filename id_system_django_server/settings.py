@@ -29,7 +29,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-s%bg=9#7a6bz+6gh@ncxt$%e+_#17dzzevxz0spxhoh7diubgu'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True#env('DEBUG')
+DEBUG = False#env('DEBUG')
 
 ALLOWED_HOSTS = ['fraternaleagleph.herokuapp', 'localhost', '127.0.0.1']
 CORS_ALLOW_ALL_ORIGINS = True
