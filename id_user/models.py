@@ -8,6 +8,9 @@ class IDUser (models.Model):
     personal_info = models.OneToOneField('PersonalInformation', on_delete=models.CASCADE)
     emergency_info = models.OneToOneField('EmergencyInformation', on_delete=models.CASCADE)
 
+    def __str__(self):
+        return f"{self.personal_info.last_name}, {self.personal_info.first_name}"
+
 def id_photo_save_loc(instance, filename):
     _, ext = splitext(filename)
     return 'media/{0}/photos/id{1}'.format(f'{instance.folder_name}', ext)
@@ -45,3 +48,6 @@ class EmergencyInformation (models.Model):
     contact_person = models.CharField(max_length=255)
     contact_person_number = models.CharField(max_length=11)
     contact_person_address = models.TextField()
+
+    def __str__(self):
+        return f"{self.iduser.personal_info.last_name}, {self.iduser.personal_info.first_name}"
