@@ -37,6 +37,9 @@ class PersonalInformation (models.Model):
     tin_number = models.CharField(max_length=255, blank=True, null=True)
     philhealth_number = models.CharField(max_length=255, blank=True, null=True)
 
+    def __str__(self):
+        return f"{self.last_name}, {self.first_name}"
+
 
 class EmergencyInformation (models.Model):
     contact_person = models.CharField(max_length=255)
