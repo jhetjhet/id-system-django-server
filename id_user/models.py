@@ -33,9 +33,9 @@ class PersonalInformation (models.Model):
     circle_name = models.CharField(max_length=255)
     legion = models.CharField(max_length=255)
     designation = models.CharField(max_length=255)
-    sss_number = models.CharField(max_length=255)
-    tin_number = models.CharField(max_length=255)
-    philhealth_number = models.CharField(max_length=255)
+    sss_number = models.CharField(max_length=255, blank=True, null=True)
+    tin_number = models.CharField(max_length=255, blank=True, null=True)
+    philhealth_number = models.CharField(max_length=255, blank=True, null=True)
 
 
 class EmergencyInformation (models.Model):
