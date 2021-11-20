@@ -12,7 +12,6 @@ https://docs.djangoproject.com/en/3.2/ref/settings/
 
 from pathlib import Path
 import environ
-import django_heroku
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -29,7 +28,7 @@ environ.Env.read_env()
 SECRET_KEY = 'django-insecure-s%bg=9#7a6bz+6gh@ncxt$%e+_#17dzzevxz0spxhoh7diubgu'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False#env('DEBUG')
+DEBUG = True#env('DEBUG')
 
 ALLOWED_HOSTS = ['fraternaleagleph.herokuapp', 'localhost', '127.0.0.1']
 CORS_ALLOW_ALL_ORIGINS = True
@@ -144,21 +143,3 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-# MEDIA FILES CONFIG
-# MEDIA_ROOT = Path.joinpath(BASE_DIR, 'media')
-# MEDIA_URL = '/media/'
-
-
-# AWS S3 CONFIGS
-# django-storages configs
-# https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html
-DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
-
-AWS_ACCESS_KEY_ID = env('AWS_ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = env('AWS_SECRET_ACCESS_KEY')
-AWS_STORAGE_BUCKET_NAME = env('AWS_STORAGE_BUCKET_NAME')
-
-
-# Activate Django-Heroku.
-django_heroku.settings(locals())
