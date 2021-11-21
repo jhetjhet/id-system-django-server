@@ -5,6 +5,23 @@ from os import environ
 
 DEBUG = False
 
+DATABASES = {
+    'default': {
+        # DEFAULT DATABASE (DEVELOPMENT)
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+
+# Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/3.2/howto/static-files/
+STATIC_ROOT = Path.joinpath(BASE_DIR, 'static')
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+    Path.joinpath(BASE_DIR, 'templates/static'),
+]
+
 # AWS S3 CONFIGS
 # django-storages configs
 # https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html
