@@ -319,7 +319,7 @@ class IDUserViewsets (viewsets.ModelViewSet):
 
 
         logo = Image.open(Path.joinpath(settings.BASE_DIR, 'id_user/id_template/logo.png'))
-        logo.thumbnail((128, 128))
+        logo.thumbnail((192, 192))
 
         margin = 50
         space_x = 25
