@@ -4,6 +4,7 @@ from os.path import splitext
 
 class IDUser (models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
+    register_date = models.DateTimeField(auto_now_add=True)
     personal_info = models.OneToOneField('PersonalInformation', on_delete=models.CASCADE)
     emergency_info = models.OneToOneField('EmergencyInformation', on_delete=models.CASCADE)
 

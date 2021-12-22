@@ -47,6 +47,7 @@ class IDUserSerializer (serializers.ModelSerializer):
         model = IDUser
         fields = (
             'id',
+            'register_date',
             'personal_info',
             'emergency_info',
         )
