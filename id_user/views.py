@@ -1,4 +1,4 @@
-from rest_framework import viewsets
+from rest_framework import viewsets, filters
 from .models import IDUser
 from .serializers import IDUserSerializer
 from rest_framework.decorators import action
@@ -273,6 +273,13 @@ def image_to_byte_io(img):
 class IDUserViewsets (viewsets.ModelViewSet):
     queryset = IDUser.objects.all()
     serializer_class = IDUserSerializer
+
+    filter_backends = [filters.OrderingFilter]
+    ordering_fields = (
+        'id',
+        'register_date',
+        'personal_info__last_name',
+    )
 
     @action(detail=True, methods=['GET'])
     def getid(self, request, pk, *args, **kwargs):
