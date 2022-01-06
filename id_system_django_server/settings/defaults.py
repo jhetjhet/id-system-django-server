@@ -140,6 +140,12 @@ STATICFILES_DIRS = [
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Django Rest Framework config
+# https://www.django-rest-framework.org/
+REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS': 'id_user.pagination.IDUserNumberPagination',
+    'PAGE_SIZE': 10
+}
 
 # Activate Django-Heroku.
 django_heroku.settings(locals())
