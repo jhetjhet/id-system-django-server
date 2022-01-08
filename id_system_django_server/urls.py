@@ -27,6 +27,9 @@ urlpatterns = [
     path('api/', include('id_user.urls')),
     path('admin/', admin.site.urls),
 
+    re_path(r'^auth/', include('djoser.urls')),
+    re_path(r'^auth/', include('djoser.urls.authtoken')),
+
     path('', TemplateView.as_view(template_name='index.html')),
 ]
 

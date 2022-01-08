@@ -38,10 +38,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework.authtoken',
 
     # installed
     'corsheaders',
     'rest_framework',
+    'djoser',
     'storages',
 
     # app
@@ -144,7 +146,17 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # https://www.django-rest-framework.org/
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'id_user.pagination.IDUserNumberPagination',
-    'PAGE_SIZE': 10
+    'PAGE_SIZE': 10,
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework.authentication.TokenAuthentication',
+    ),
+}
+
+# DJOSER config
+# https://djoser.readthedocs.io/en/latest/index.html
+DJOSER = {
+    'SEND_ACTIVATION_EMAIL': False,
+    'SERIALIZERS': {},
 }
 
 # Activate Django-Heroku.
