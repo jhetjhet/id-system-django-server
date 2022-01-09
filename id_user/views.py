@@ -19,7 +19,7 @@ import requests
 import re
 
 from vobject import vCard
-import qrcode
+from rest_framework import permissions
 
 class IDBOX(enum.Enum):
     PHOTO_ID_BOX = ((667, 232, 960, 522), )
@@ -280,6 +280,9 @@ class IDUserViewsets (viewsets.ModelViewSet):
         'register_date',
         'personal_info__last_name',
     )
+    permission_classes = (
+        permissions.IsAdminUser,
+    )
 
     @action(detail=True, methods=['GET'])
     def getid(self, request, pk, *args, **kwargs):
@@ -347,3 +350,10 @@ class IDUserViewsets (viewsets.ModelViewSet):
         })
 
         return resp
+
+    def get_permissions(self):
+        action = self.action
+        if action == 'create' or action == 'retrieve':
+            return [permissions.AllowAny()]
+            
+        return super(IDUserViewsets, self).get_permissions()
