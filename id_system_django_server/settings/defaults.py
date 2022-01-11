@@ -134,7 +134,8 @@ USE_TZ = True
 STATIC_ROOT = Path.joinpath(BASE_DIR, 'static')
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [
-    Path.joinpath(BASE_DIR, 'templates/static'),
+    Path.joinpath(BASE_DIR, 'templates/client/static'),
+    Path.joinpath(BASE_DIR, 'templates/admin/static'),
 ]
 
 # Default primary key field type
