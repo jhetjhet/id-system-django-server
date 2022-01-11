@@ -3,11 +3,11 @@ from .models import IDUser
 from .serializers import IDUserSerializer
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
 from django.conf import settings
 from pathlib import Path
 
-from django.http import FileResponse
+from django.http import FileResponse, response
 import io
 import math
 
@@ -357,3 +357,7 @@ class IDUserViewsets (viewsets.ModelViewSet):
             return [permissions.AllowAny()]
             
         return super(IDUserViewsets, self).get_permissions()
+
+def admin_redirect_to_main_page_view(request):
+    response = redirect('/admin/userlists/')
+    return response

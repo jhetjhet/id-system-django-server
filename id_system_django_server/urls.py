@@ -22,6 +22,7 @@ from django.urls import (
 from django.conf import settings
 from django.conf.urls.static import static
 from django.views.generic import TemplateView
+from id_user.views import admin_redirect_to_main_page_view
 
 urlpatterns = [
     path('api/', include('id_user.urls')),
@@ -30,6 +31,7 @@ urlpatterns = [
     re_path(r'^auth/', include('djoser.urls')),
     re_path(r'^auth/', include('djoser.urls.authtoken')),
 
+    path('admin/', admin_redirect_to_main_page_view),
     re_path('^admin/.+', TemplateView.as_view(template_name='admin/index.html')),
     path('', TemplateView.as_view(template_name='client/index.html')),
 ]
