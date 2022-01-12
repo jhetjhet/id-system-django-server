@@ -13,7 +13,7 @@ def generate_control_number():
 
 class IDUser (models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
-    control_number = models.CharField(max_length=(CONTROL_NUMBER_LENGTH + 4), default=generate_control_number)
+    control_number = models.CharField(max_length=255, default=generate_control_number)
     register_date = models.DateTimeField(auto_now_add=True)
     personal_info = models.OneToOneField('PersonalInformation', on_delete=models.CASCADE)
     emergency_info = models.OneToOneField('EmergencyInformation', on_delete=models.CASCADE)
