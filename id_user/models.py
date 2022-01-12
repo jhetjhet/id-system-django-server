@@ -1,9 +1,19 @@
 from django.db import models
 from uuid import uuid4
 from os.path import splitext
+from django.utils import timezone
+from shortuuid import ShortUUID
+
+CONTROL_NUMBER_ALPHABETS = '0123456789'
+CONTROL_NUMBER_LENGTH = 8
+def generate_control_number():
+    time_now = timezone.now()
+    num_id = ShortUUID(alphabet=CONTROL_NUMBER_ALPHABETS).random(length=CONTROL_NUMBER_LENGTH)
+    return f'FEO{str(time_now.year)[2:]}-{num_id[:4]}-{num_id[4:]}'
 
 class IDUser (models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
+    control_number = models.CharField(max_length=(CONTROL_NUMBER_LENGTH + 4), default=generate_control_number)
     register_date = models.DateTimeField(auto_now_add=True)
     personal_info = models.OneToOneField('PersonalInformation', on_delete=models.CASCADE)
     emergency_info = models.OneToOneField('EmergencyInformation', on_delete=models.CASCADE)
