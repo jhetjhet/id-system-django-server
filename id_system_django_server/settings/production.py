@@ -2,7 +2,7 @@ from .defaults import *
 
 from os import environ
 
-DEBUG = True
+DEBUG = False
 
 # AWS S3 CONFIGS
 # django-storages configs
