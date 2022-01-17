@@ -17,6 +17,7 @@ import textwrap
 import enum
 import requests
 import re
+import qrcode
 
 from vobject import vCard
 from rest_framework import permissions
