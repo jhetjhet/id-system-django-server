@@ -32,6 +32,8 @@ CORS_ALLOW_ALL_ORIGINS = True
 # Application definition
 
 INSTALLED_APPS = [
+    'channels',
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -159,6 +161,10 @@ DJOSER = {
     'SEND_ACTIVATION_EMAIL': False,
     'SERIALIZERS': {},
 }
+
+# channels config
+# https://channels.readthedocs.io/en/stable/index.html
+ASGI_APPLICATION = "id_system_django_server.asgi.application"
 
 # Activate Django-Heroku.
 django_heroku.settings(locals())
