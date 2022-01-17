@@ -165,6 +165,14 @@ DJOSER = {
 # channels config
 # https://channels.readthedocs.io/en/stable/index.html
 ASGI_APPLICATION = "id_system_django_server.asgi.application"
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            "hosts": [('127.0.0.1', 6379)],
+        },
+    },
+}
 
 # Activate Django-Heroku.
 django_heroku.settings(locals())
