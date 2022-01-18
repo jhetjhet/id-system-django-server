@@ -23,8 +23,8 @@ def get_dashboard():
         aware_month_ld = timezone.make_aware(month_ld)
 
         kwargs[month_abbr[month]] = Count('id', filter=Q(register_date__range=(aware_month_fd, aware_month_ld)))
+
     
-    # print(query.aggregate(**kwargs))
-    # print(list(month_abbr))
-    # print(data)
+    data['members_count_overview'] = query.aggregate(**kwargs)
+    return data
 
