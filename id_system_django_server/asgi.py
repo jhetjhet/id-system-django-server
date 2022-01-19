@@ -16,11 +16,12 @@ import id_user.routing
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'id_system_django_server.settings')
 
-application = ProtocolTypeRouter({
-    "http": get_asgi_application(),
-    "websocket": AuthMiddlewareStack(
-        URLRouter(
-            id_user.routing.websocket_urlpatterns
-        )
-    ),
-})
+application = get_asgi_application()
+# application = ProtocolTypeRouter({
+#     "http": get_asgi_application(),
+#     "websocket": AuthMiddlewareStack(
+#         URLRouter(
+#             id_user.routing.websocket_urlpatterns
+#         )
+#     ),
+# })

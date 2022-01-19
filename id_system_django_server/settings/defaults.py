@@ -32,7 +32,7 @@ CORS_ALLOW_ALL_ORIGINS = True
 # Application definition
 
 INSTALLED_APPS = [
-    'channels',
+    # 'channels',
 
     'django.contrib.admin',
     'django.contrib.auth',
@@ -164,15 +164,15 @@ DJOSER = {
 
 # channels config
 # https://channels.readthedocs.io/en/stable/index.html
-ASGI_APPLICATION = "id_system_django_server.asgi.application"
-CHANNEL_LAYERS = {
-    'default': {
-        'BACKEND': 'channels_redis.core.RedisChannelLayer',
-        'CONFIG': {
-            "hosts": [('127.0.0.1', 6379)],
-        },
-    },
-}
+# ASGI_APPLICATION = "id_system_django_server.asgi.application"
+# CHANNEL_LAYERS = {
+#     'default': {
+#         'BACKEND': 'channels_redis.core.RedisChannelLayer',
+#         'CONFIG': {
+#             "hosts": [('127.0.0.1', 6379)],
+#         },
+#     },
+# }
 
 # Activate Django-Heroku.
 django_heroku.settings(locals())
