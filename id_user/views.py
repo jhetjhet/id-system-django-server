@@ -1,3 +1,4 @@
+from datetime import date
 from rest_framework import viewsets, filters
 from .models import IDUser
 from .serializers import IDUserSerializer
@@ -367,4 +368,5 @@ from .dashboard import get_dashboard
 
 @api_view(['GET'])
 def id_user_dashboard_view(request):
-    return Response(status=200)
+    data = get_dashboard()
+    return Response(status=200, data=data)

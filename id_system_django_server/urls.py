@@ -34,6 +34,7 @@ urlpatterns = [
     path('admin/', admin_redirect_to_main_page_view),
     re_path('^admin/.+', TemplateView.as_view(template_name='admin/index.html')),
     path('', TemplateView.as_view(template_name='client/index.html')),
+
 ]
 
 if settings.DEBUG:
