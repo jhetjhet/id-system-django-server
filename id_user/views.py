@@ -1,7 +1,8 @@
+from datetime import date
 from rest_framework import viewsets, filters
 from .models import IDUser
 from .serializers import IDUserSerializer
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
 from django.shortcuts import get_object_or_404, redirect
 from django.conf import settings
@@ -362,3 +363,10 @@ class IDUserViewsets (viewsets.ModelViewSet):
 def admin_redirect_to_main_page_view(request):
     response = redirect('/admin/userlists/')
     return response
+
+from .dashboard import get_dashboard
+
+@api_view(['GET'])
+def id_user_dashboard_view(request):
+    data = get_dashboard()
+    return Response(status=200, data=data)
