@@ -177,6 +177,7 @@ class FraternalEaglePHID:
 
     def make_front(self):
         _photo = self.photo
+        _photo = _photo.convert('RGBA')
         _photo = _photo.resize(IDBOX.PHOTO_ID_BOX.size())
         _photo = add_border_edge(_photo, 9)
 
