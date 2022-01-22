@@ -277,11 +277,23 @@ class IDUserViewsets (viewsets.ModelViewSet):
     queryset = IDUser.objects.all()
     serializer_class = IDUserSerializer
 
-    filter_backends = [filters.OrderingFilter]
+    filter_backends = (
+        filters.OrderingFilter,
+        filters.SearchFilter,
+    )
     ordering_fields = (
         'id',
         'register_date',
         'personal_info__last_name',
+    )
+    search_fields = (
+        'control_number',
+        'personal_info__last_name',
+        'personal_info__middle_name',
+        'personal_info__first_name',
+        'personal_info__sss_number',
+        'personal_info__tin_number',
+        'personal_info__philhealth_number',
     )
     permission_classes = (
         permissions.IsAdminUser,
