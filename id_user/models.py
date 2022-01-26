@@ -19,7 +19,7 @@ class IDUser (models.Model):
     emergency_info = models.OneToOneField('EmergencyInformation', on_delete=models.CASCADE)
 
     def __str__(self):
-        return f"{self.personal_info.last_name}, {self.personal_info.first_name}"
+        return self.control_number
 
 def id_photo_save_loc(instance, filename):
     _, ext = splitext(filename)
