@@ -21,15 +21,11 @@ class IDUser (models.Model):
 
 def id_photo_save_loc(instance, filename):
     _, ext = splitext(filename)
-    return 'media/{0}/photos/id{1}'.format(f'{instance.folder_name}', ext)
+    return 'media/{0}/photos/id{1}'.format(f'{instance.iduser.id}', ext)
 def sig_photo_save_loc(instance, filename):
     _, ext = splitext(filename)
-    return 'media/{0}/photos/signature{1}'.format(f'{instance.folder_name}', ext)
+    return 'media/{0}/photos/signature{1}'.format(f'{instance.iduser.id}', ext)
 class PersonalInformation (models.Model):
-
-    def __init__(self, *args, **kwargs):
-        self.folder_name = uuid4()
-        super().__init__(*args, **kwargs)
 
     iduser = models.OneToOneField(IDUser, on_delete=models.CASCADE, related_name='personal_info')
     photo = models.ImageField(upload_to=id_photo_save_loc)
