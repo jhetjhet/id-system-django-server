@@ -15,8 +15,6 @@ class IDUser (models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
     control_number = models.CharField(max_length=255, default=generate_control_number)
     register_date = models.DateTimeField(auto_now_add=True)
-    personal_info = models.OneToOneField('PersonalInformation', on_delete=models.CASCADE)
-    emergency_info = models.OneToOneField('EmergencyInformation', on_delete=models.CASCADE)
 
     def __str__(self):
         return self.control_number
@@ -33,6 +31,7 @@ class PersonalInformation (models.Model):
         self.folder_name = uuid4()
         super().__init__(*args, **kwargs)
 
+    iduser = models.OneToOneField(IDUser, on_delete=models.CASCADE, related_name='personal_info')
     photo = models.ImageField(upload_to=id_photo_save_loc)
     signature = models.ImageField(upload_to=sig_photo_save_loc)
     first_name = models.CharField(max_length=255)
@@ -55,6 +54,7 @@ class PersonalInformation (models.Model):
 
 
 class EmergencyInformation (models.Model):
+    iduser = models.OneToOneField(IDUser, on_delete=models.CASCADE, related_name='emergency_info')
     contact_person = models.CharField(max_length=255)
     contact_person_number = models.CharField(max_length=11)
     contact_person_address = models.TextField()
