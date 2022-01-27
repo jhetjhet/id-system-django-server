@@ -14,7 +14,7 @@ from .models import (
 
 from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
-from .dashboard import get_dashboard
+from .utils import get_dashboard
 
 @receiver(post_delete, sender=PersonalInformation)
 def clean_media_on_delete(instance, **kwargs):

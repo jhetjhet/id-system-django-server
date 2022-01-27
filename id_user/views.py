@@ -129,7 +129,7 @@ def admin_redirect_to_main_page_view(request):
     response = redirect('/admin/userlists/')
     return response
 
-from .dashboard import get_dashboard
+from .utils import get_dashboard
 
 @api_view(['GET'])
 def id_user_dashboard_view(request):
