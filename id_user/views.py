@@ -372,6 +372,10 @@ class IDUserViewsets (viewsets.ModelViewSet):
             return [permissions.AllowAny()]
             
         return super(IDUserViewsets, self).get_permissions()
+    
+    def get_queryset(self):
+        # prevent api user from getting IDUser with empty personal and emergency info
+        return super(IDUserViewsets, self).get_queryset().filter(personal_info__isnull=False, emergency_info__isnull=False)
 
 def admin_redirect_to_main_page_view(request):
     response = redirect('/admin/userlists/')
