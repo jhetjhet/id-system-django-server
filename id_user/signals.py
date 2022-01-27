@@ -1,4 +1,8 @@
-from django.db.models.signals import post_delete, post_save
+from django.db.models.signals import (
+    post_delete,
+    pre_save, 
+    post_save,
+)
 from django.dispatch import receiver
 from django.conf import settings
 from django.core.files.storage import default_storage
@@ -22,6 +26,15 @@ def clean_media_on_delete(instance, **kwargs):
     personal_info_base_media_photo_folder = f'{personal_info_base_media_folder}/photos'
     default_storage.delete(personal_info_base_media_photo_folder)
     default_storage.delete(personal_info_base_media_folder)
+
+@receiver(pre_save, sender=PersonalInformation)
+def remove_old_media_copy(instance, update_fields, **kwargs):
+    old_ins = PersonalInformation.objects.filter(pk=instance.id).first()
+    if old_ins and update_fields:
+        if 'photo' in update_fields:
+            old_ins.photo.delete(save=False)
+        if 'signature' in update_fields:
+            old_ins.signature.delete(save=False)
 
 # @receiver(post_save, sender=IDUser)
 # @receiver(post_delete, sender=IDUser)
