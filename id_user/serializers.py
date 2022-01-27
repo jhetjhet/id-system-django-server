@@ -57,13 +57,13 @@ class IDUserSerializer (serializers.ModelSerializer):
         personal_info_data = validated_data.pop('personal_info')
         emergency_info_data = validated_data.pop('emergency_info')
 
+        iduser = IDUser.objects.create(**validated_data)
+
         if personal_info_data:
-            personal_info = PersonalInformation.objects.create(**personal_info_data)
+            PersonalInformation.objects.create(iduser=iduser, **personal_info_data)
 
         if emergency_info_data:
-            emergency_info = EmergencyInformation.objects.create(**emergency_info_data)
-
-        iduser = IDUser.objects.create(personal_info=personal_info, emergency_info=emergency_info, **validated_data)
+            EmergencyInformation.objects.create(iduser=iduser, **emergency_info_data)
 
         return iduser
     
