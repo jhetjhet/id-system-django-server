@@ -5,8 +5,40 @@ from .models import (
     PersonalInformation,
     EmergencyInformation,
 )
+from rest_framework.utils import model_meta
 
-class PersonalInformationSerializer (serializers.ModelSerializer):
+def get_changed_fields(instance, validated_data, changed_data=[]):
+    for field, value in validated_data.items():
+        if not isinstance(value, dict):
+            if value != getattr(instance, field, None):
+                changed_data.append(field)
+        else:
+            get_changed_fields(getattr(instance, field), validated_data[field], changed_data)
+    return changed_data
+
+class UpdateFieldsModelSerializer(serializers.ModelSerializer):
+    
+    def update(self, instance, validated_data):
+        info = model_meta.get_field_info(instance)
+
+        update_fields = get_changed_fields(instance, validated_data, changed_data=[])
+
+        m2m_fields = []
+        for attr, value in validated_data.items():
+            if attr in info.relations and info.relations[attr].to_many:
+                m2m_fields.append((attr, value))
+            else:
+                setattr(instance, attr, value)
+
+        instance.save(update_fields=update_fields)
+
+        for attr, value in m2m_fields:
+            field = getattr(instance, attr)
+            field.set(value)
+
+        return instance
+
+class PersonalInformationSerializer (UpdateFieldsModelSerializer):
 
     class Meta:
         model = PersonalInformation
@@ -29,7 +61,7 @@ class PersonalInformationSerializer (serializers.ModelSerializer):
             'philhealth_number',
         )
 
-class EmergencyInformationSerializer (serializers.ModelSerializer):
+class EmergencyInformationSerializer (UpdateFieldsModelSerializer):
 
     class Meta:
         model = EmergencyInformation
