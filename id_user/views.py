@@ -105,7 +105,6 @@ def draw_wrap__text_down_scale(draw, xy, text, font, fontsize, max_font_w, max_f
     if fontsize > min_fontsize and h > max_font_h:
         fontsize -= step
         _font = ImageFont.truetype(font, fontsize)
-        print(f"M: {_font.getsize(text)[0]} < {max_font_w}")
         if _font.getsize(text)[0] > max_font_w:
             draw_wrap__text_down_scale(draw, xy, re.sub('\s+', ' ', text), font, fontsize, max_font_w, max_font_h, min_fontsize, step, *args, **kwargs)
     
@@ -250,7 +249,6 @@ def add_watermark(img, logo, opac):
     cols = math.ceil(im_w / log_h)
 
     logos = Image.new('RGBA', (log_w * cols, log_h * rows), color=(255, 255, 255, 0))
-    print(rows, cols)
     lsw, lsh = logos.size
 
     py = 0
