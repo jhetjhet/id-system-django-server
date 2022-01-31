@@ -7,6 +7,7 @@ from django.dispatch import receiver
 from django.conf import settings
 from django.core.files.storage import default_storage
 from pathlib import Path
+from os import path
 from .models import (
     IDUser,
     PersonalInformation,
@@ -14,12 +15,19 @@ from .models import (
 
 from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
-from .utils import get_dashboard, remove_storage_folder
+from .utils import get_dashboard, get_storage_folder_hier
 
 @receiver(post_delete, sender=PersonalInformation)
 def clean_media_on_delete(instance, **kwargs):
-    personal_info_base_media_folder = f'media/{instance.iduser.id}'
-    remove_storage_folder(personal_info_base_media_folder)
+    personal_info_base_media_folder = path.join('media', str(instance.iduser.id, ''))
+    hiers = []
+    get_storage_folder_hier(personal_info_base_media_folder, hiers=hiers)
+    for file in hiers[::-1]:
+        try:
+            default_storage.delete(file)
+        except:
+            pass
+    default_storage.delete(personal_info_base_media_folder)
 
 @receiver(pre_save, sender=PersonalInformation)
 def remove_old_media_copy(instance, update_fields, **kwargs):
