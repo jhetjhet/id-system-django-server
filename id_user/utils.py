@@ -48,7 +48,7 @@ def get_dashboard():
 def remove_storage_folder(dir):
     folders, files = default_storage.listdir(dir)
     for folder in folders:
-        folder_dir = join(dir, folder)
+        folder_dir = join(dir, folder, '')
         try:
             default_storage.delete(folder_dir)
         except:
