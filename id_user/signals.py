@@ -19,7 +19,7 @@ from .utils import get_dashboard, get_storage_folder_hier
 
 @receiver(post_delete, sender=PersonalInformation)
 def clean_media_on_delete(instance, **kwargs):
-    personal_info_base_media_folder = path.join('media', str(instance.iduser.id, ''))
+    personal_info_base_media_folder = path.join('media', str(instance.iduser.id), '')
     hiers = []
     get_storage_folder_hier(personal_info_base_media_folder, hiers=hiers)
     for file in hiers[::-1]:
