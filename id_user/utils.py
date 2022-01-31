@@ -45,17 +45,24 @@ def get_dashboard():
     data['members_count_overview'] = query.aggregate(**kwargs)
     return data
 
-def remove_storage_folder(dir):
-    folders, files = default_storage.listdir(dir)
+def get_storage_folder_hier(dir, dirs=None, hiers=[]):
+    """
+        collects all folders and files inside directory 
+        in postorder manner and store
+        it in hiers array as memo
+    """
+    if not dirs:
+        folders, files = default_storage.listdir(dir)
+    else:
+        folders, files = dirs
+
     for folder in folders:
         folder_dir = join(dir, folder, '')
-        try:
-            default_storage.delete(folder_dir)
-        except:
-            remove_storage_folder(folder_dir)
+        hiers.append(folder_dir)
+        get_storage_folder_hier(folder_dir, dirs=default_storage.listdir(folder_dir), hiers=hiers)
     for file in files:
-        default_storage.delete(join(dir, file))
-    default_storage.delete(dir)
+        file_dir = join(dir, file)
+        hiers.append(file_dir)
 
 
 class IDBOX(enum.Enum):
