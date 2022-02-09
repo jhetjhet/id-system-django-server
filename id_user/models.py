@@ -19,11 +19,19 @@ class Event(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField()
     participants = models.ManyToManyField('IDUser', through='EventParticipant', through_fields=('event', 'iduser'))
+    additional_details = models.ManyToManyField('EventDetail', related_name='event')
 
 class EventParticipant(models.Model):
     event = models.ForeignKey('Event', on_delete=models.CASCADE)
     iduser = models.ForeignKey('IDUser', on_delete=models.CASCADE, related_name='participated_events')
     date_joined = models.DateTimeField(auto_now_add=True)
+
+class EventDetail(models.Model):
+    datas = models.ManyToManyField('EventDetailData')
+
+class EventDetailData(models.Model):
+    name = models.CharField(max_length=255)
+    value = models.CharField(max_length=255)
 
 
 class IDUser (models.Model):
