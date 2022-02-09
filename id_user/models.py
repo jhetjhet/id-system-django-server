@@ -11,6 +11,21 @@ def generate_control_number():
     num_id = ShortUUID(alphabet=CONTROL_NUMBER_ALPHABETS).random(length=CONTROL_NUMBER_LENGTH)
     return f'FEO{str(time_now.year)[2:]}-{num_id[:4]}-{num_id[4:]}'
 
+
+class Event(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
+    date_start = models.DateTimeField(auto_now_add=True)
+    date_end = models.DateTimeField(default=None, null=True, blank=True)
+    title = models.CharField(max_length=255)
+    description = models.TextField()
+    participants = models.ManyToManyField('IDUser', through='EventParticipant', through_fields=('event', 'iduser'))
+
+class EventParticipant(models.Model):
+    event = models.ForeignKey('Event', on_delete=models.CASCADE)
+    iduser = models.ForeignKey('IDUser', on_delete=models.CASCADE, related_name='participated_events')
+    date_joined = models.DateTimeField(auto_now_add=True)
+
+
 class IDUser (models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
     control_number = models.CharField(max_length=255, default=generate_control_number)
