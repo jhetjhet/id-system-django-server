@@ -100,7 +100,8 @@ class IDUserViewsets (viewsets.ModelViewSet):
         cont.paste(imf, (int(margin / 2), int(margin / 2)))
         cont.paste(imb, (imb_w + int(margin / 2) + space_x, int(margin / 2)))
 
-        cont = add_watermark(cont, logo, 0.2)
+        if not request.user.is_superuser:
+            cont = add_watermark(cont, logo, 0.2)
 
         cont = cont.convert('RGB')
         byte_data = image_to_byte_io(cont, format='jpeg')
