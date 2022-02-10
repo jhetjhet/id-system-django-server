@@ -102,13 +102,14 @@ class IDUserViewsets (viewsets.ModelViewSet):
 
         cont = add_watermark(cont, logo, 0.2)
 
-        byte_data = image_to_byte_io(cont)
+        cont = cont.convert('RGB')
+        byte_data = image_to_byte_io(cont, format='jpeg')
 
         # return Response()
-        filename = f"{id_user.id}.png"
+        filename = f"{id_user.id}.jpeg"
         resp = FileResponse(byte_data, filename=filename)
         resp.set_headers({
-            'Content-Type': 'image/png',
+            'Content-Type': 'image/jpeg',
             'Content-Disposition': f"inline; filename=\"{filename}\"",
         })
 
