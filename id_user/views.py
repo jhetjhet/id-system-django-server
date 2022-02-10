@@ -56,7 +56,7 @@ class IDUserViewsets (viewsets.ModelViewSet):
 
         id_user_data = IDUserSerializer(id_user).data
 
-        qr = generate_qr_for_user(fn, id_user.personal_info.contact_number, id_user.personal_info.photo.url, id_user.personal_info.signature.url)
+        qr = generate_qr_for_user(fn, id_user.personal_info.contact_number, id_user.personal_info.photo.url, str(id_user.id))
 
         if re.match(r'^http.+', id_user_data.get('personal_info').get('photo')):
             photo_img = Image.open(requests.get(id_user_data.get('personal_info').get('photo'), stream=True).raw)
