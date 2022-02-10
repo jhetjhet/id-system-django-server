@@ -44,7 +44,7 @@ class IDUserViewsets (viewsets.ModelViewSet):
         'personal_info__philhealth_number',
     )
     permission_classes = (
-        permissions.IsAdminUser,
+        permissions.IsAuthenticated,
     )
 
     @action(detail=True, methods=['GET'])
