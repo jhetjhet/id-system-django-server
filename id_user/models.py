@@ -27,6 +27,7 @@ class EventParticipant(models.Model):
     date_joined = models.DateTimeField(auto_now_add=True)
 
 class EventDetail(models.Model):
+    title = models.CharField(max_length=255)
     datas = models.ManyToManyField('EventDetailData')
 
 class EventDetailData(models.Model):
