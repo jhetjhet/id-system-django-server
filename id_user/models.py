@@ -1,3 +1,4 @@
+from tkinter import CASCADE
 from django.db import models
 from uuid import uuid4
 from os.path import splitext
@@ -19,7 +20,6 @@ class Event(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField()
     participants = models.ManyToManyField('IDUser', through='EventParticipant', through_fields=('event', 'iduser'))
-    additional_details = models.ManyToManyField('EventDetail', related_name='event')
 
 class EventParticipant(models.Model):
     event = models.ForeignKey('Event', on_delete=models.CASCADE)
@@ -27,10 +27,11 @@ class EventParticipant(models.Model):
     date_joined = models.DateTimeField(auto_now_add=True)
 
 class EventDetail(models.Model):
+    event = models.ForeignKey('Event', on_delete=models.CASCADE, related_name='additional_details')
     title = models.CharField(max_length=255)
-    datas = models.ManyToManyField('EventDetailData')
 
 class EventDetailData(models.Model):
+    event_detail = models.ForeignKey('EventDetail', on_delete=models.CASCADE, related_name='datas')
     name = models.CharField(max_length=255)
     value = models.CharField(max_length=255)
 
