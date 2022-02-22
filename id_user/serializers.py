@@ -1,6 +1,12 @@
+from dataclasses import fields
+from tkinter.tix import Tree
 from django.db import models
 from rest_framework import serializers
 from .models import (
+    Event,
+    EventDetail,
+    EventDetailData,
+    EventParticipant,
     IDUser,
     PersonalInformation,
     EmergencyInformation,
@@ -117,4 +123,90 @@ class IDUserSerializer (serializers.ModelSerializer):
         instance.refresh_from_db()
 
         return instance
-        
+
+class EventDetailDataSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = EventDetailData
+        fields = (
+            'id',
+            'name',
+            'value',
+        )
+
+class EventDetailSerializer(serializers.ModelSerializer):
+    datas = EventDetailDataSerializer(many=True)
+
+    class Meta:
+        model = EventDetail
+        fields = (
+            'id',
+            'title',
+            'datas',
+        )
+
+    def create(self, validated_data):
+        datas = validated_data.pop('datas', [])
+
+        event_detail = EventDetail.objects.create(**validated_data)
+
+        for data in datas:
+            EventDetailData.objects.create(event_detail=event_detail, **data)
+
+        return event_detail
+
+class EventParticipantSerializer(serializers.ModelSerializer):
+    iduser = serializers.SerializerMethodField()
+
+    class Meta:
+        model = EventParticipant
+        fields = (
+            'iduser',
+            'date_joined',
+        )
+
+    def get_iduser(self, obj):
+        return {
+            'id': obj.iduser.id,
+            'first_name': obj.iduser.personal_info.first_name,
+            'middle_name': obj.iduser.personal_info.middle_name,
+            'last_name': obj.iduser.personal_info.last_name,
+        }
+
+class EventSerializer(serializers.ModelSerializer):
+    participants = serializers.SerializerMethodField()
+    additional_details = EventDetailSerializer(many=True, allow_null=True, write_only=True, required=False)
+    additional_details_id = serializers.PrimaryKeyRelatedField(many=True, read_only=True, source='additional_details')
+
+    class Meta:
+        model = Event
+        fields = (
+            'id',
+            'date_start',
+            'date_end',
+            'title',
+            'description',
+            'participants',
+            'additional_details',
+            'additional_details_id',
+        )
+        extra_kwargs = {
+            'date_end': {
+                'read_only': True,
+            },
+        }
+
+    def create(self, validated_data):
+        additional_details = validated_data.pop('additional_details')
+        event = Event.objects.create(**validated_data)
+
+        for detail in additional_details:
+            print(detail)
+            event_detail_ser = EventDetailSerializer(data={**detail})
+            event_detail_ser.is_valid(raise_exception=True)
+            event_detail_ser.save(event=event)
+
+        return event
+
+    def get_participants(self, obj):
+        return obj.participants.all().count()
