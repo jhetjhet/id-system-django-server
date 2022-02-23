@@ -175,8 +175,7 @@ class EventParticipantSerializer(serializers.ModelSerializer):
 
 class EventSerializer(serializers.ModelSerializer):
     participants = serializers.SerializerMethodField()
-    additional_details = EventDetailSerializer(many=True, allow_null=True, write_only=True, required=False)
-    additional_details_id = serializers.PrimaryKeyRelatedField(many=True, read_only=True, source='additional_details')
+    additional_details = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
 
     class Meta:
         model = Event
@@ -188,25 +187,12 @@ class EventSerializer(serializers.ModelSerializer):
             'description',
             'participants',
             'additional_details',
-            'additional_details_id',
         )
         extra_kwargs = {
             'date_end': {
                 'read_only': True,
             },
         }
-
-    def create(self, validated_data):
-        additional_details = validated_data.pop('additional_details')
-        event = Event.objects.create(**validated_data)
-
-        for detail in additional_details:
-            print(detail)
-            event_detail_ser = EventDetailSerializer(data={**detail})
-            event_detail_ser.is_valid(raise_exception=True)
-            event_detail_ser.save(event=event)
-
-        return event
 
     def get_participants(self, obj):
         return obj.participants.all().count()
