@@ -27,14 +27,10 @@ class EventParticipant(models.Model):
     date_joined = models.DateTimeField(auto_now_add=True)
 
 class EventDetail(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
     event = models.ForeignKey('Event', on_delete=models.CASCADE, related_name='additional_details')
     title = models.CharField(max_length=255)
-
-class EventDetailData(models.Model):
-    event_detail = models.ForeignKey('EventDetail', on_delete=models.CASCADE, related_name='datas')
-    name = models.CharField(max_length=255)
-    value = models.CharField(max_length=255)
-
+    
 
 class IDUser (models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
