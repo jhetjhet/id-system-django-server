@@ -44,7 +44,7 @@ class IDUserViewsets (viewsets.ModelViewSet):
         'personal_info__philhealth_number',
     )
     permission_classes = (
-        permissions.IsAdminUser,
+        permissions.IsAuthenticated,
     )
 
     @action(detail=True, methods=['GET'])
@@ -56,7 +56,7 @@ class IDUserViewsets (viewsets.ModelViewSet):
 
         id_user_data = IDUserSerializer(id_user).data
 
-        qr = generate_qr_for_user(fn, id_user.personal_info.contact_number, id_user.personal_info.photo.url, id_user.personal_info.signature.url)
+        qr = generate_qr_for_user(fn, id_user.personal_info.contact_number, id_user.personal_info.photo.url, str(id_user.id))
 
         if re.match(r'^http.+', id_user_data.get('personal_info').get('photo')):
             photo_img = Image.open(requests.get(id_user_data.get('personal_info').get('photo'), stream=True).raw)
@@ -100,15 +100,17 @@ class IDUserViewsets (viewsets.ModelViewSet):
         cont.paste(imf, (int(margin / 2), int(margin / 2)))
         cont.paste(imb, (imb_w + int(margin / 2) + space_x, int(margin / 2)))
 
-        cont = add_watermark(cont, logo, 0.2)
+        if not request.user.is_superuser:
+            cont = add_watermark(cont, logo, 0.2)
 
-        byte_data = image_to_byte_io(cont)
+        cont = cont.convert('RGB')
+        byte_data = image_to_byte_io(cont, format='jpeg')
 
         # return Response()
-        filename = f"{id_user.id}.png"
+        filename = f"{id_user.id}.jpeg"
         resp = FileResponse(byte_data, filename=filename)
         resp.set_headers({
-            'Content-Type': 'image/png',
+            'Content-Type': 'image/jpeg',
             'Content-Disposition': f"inline; filename=\"{filename}\"",
         })
 

@@ -305,8 +305,8 @@ def add_watermark(img, logo, opac):
 
     return img
 
-def image_to_byte_io(img):
+def image_to_byte_io(img, format=None):
     img_byte_arr = io.BytesIO()
-    img.save(img_byte_arr, format=img.format or 'PNG')
+    img.save(img_byte_arr, format=img.format or format or 'PNG')
     img_byte_arr.seek(0)
     return img_byte_arr
