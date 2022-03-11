@@ -5,7 +5,6 @@ from rest_framework import serializers
 from .models import (
     Event,
     EventDetail,
-    EventDetailData,
     EventParticipant,
     IDUser,
     PersonalInformation,
@@ -124,36 +123,14 @@ class IDUserSerializer (serializers.ModelSerializer):
 
         return instance
 
-class EventDetailDataSerializer(serializers.ModelSerializer):
-
-    class Meta:
-        model = EventDetailData
-        fields = (
-            'id',
-            'name',
-            'value',
-        )
-
 class EventDetailSerializer(serializers.ModelSerializer):
-    datas = EventDetailDataSerializer(many=True)
 
     class Meta:
         model = EventDetail
         fields = (
             'id',
             'title',
-            'datas',
         )
-
-    def create(self, validated_data):
-        datas = validated_data.pop('datas', [])
-
-        event_detail = EventDetail.objects.create(**validated_data)
-
-        for data in datas:
-            EventDetailData.objects.create(event_detail=event_detail, **data)
-
-        return event_detail
 
 class EventParticipantSerializer(serializers.ModelSerializer):
     iduser = serializers.SerializerMethodField()
