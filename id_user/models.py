@@ -26,6 +26,11 @@ class EventParticipant(models.Model):
     iduser = models.ForeignKey('IDUser', on_delete=models.CASCADE, related_name='participated_events')
     date_joined = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['event', 'iduser'], name='participants-unique-event-iduser'),
+        ]
+
 class EventDetail(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
     event = models.ForeignKey('Event', on_delete=models.CASCADE, related_name='additional_details')
