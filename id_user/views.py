@@ -1,14 +1,30 @@
-from datetime import date
-from rest_framework import viewsets, filters
-from .models import IDUser
-from .serializers import IDUserSerializer
+from codecs import lookup_error
+from rest_framework import (
+    mixins,
+    viewsets, 
+    filters,    
+)
+from rest_framework.serializers import ValidationError
+from .models import (
+    Event,
+    EventDetail,
+    EventParticipant,
+    IDUser,
+)
+from .serializers import (
+    EventDetailSerializer,
+    EventSerializer,
+    EventParticipantSerializer,
+    IDUserSerializer,
+)
 from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
 from django.shortcuts import get_object_or_404, redirect
 from django.conf import settings
 from pathlib import Path
 
-from django.http import FileResponse, response
+from django.http import FileResponse, response, Http404
+from django.db.models import Count
 
 import requests
 import re
@@ -20,6 +36,125 @@ from .utils import (
     add_watermark,
     image_to_byte_io,
 )
+import uuid
+
+class EventViewsets (viewsets.ModelViewSet):
+    queryset = Event.objects.all()
+    serializer_class = EventSerializer
+
+    filter_backends = (
+        filters.OrderingFilter,
+        filters.SearchFilter,
+    )
+    ordering_fields = (
+        'id',
+        'title',
+        'date_start',
+        'date_end',
+        'participants_count',
+    )
+    search_fields = (
+        'id',
+        'title',
+    )
+    # permission_classes = (
+    #     permissions.IsAuthenticated,
+    # )
+
+    def get_queryset(self):
+        query = super(EventViewsets, self).get_queryset()
+        if not {'participants_count', '-participants_count'}.isdisjoint(set(self.request.query_params.get('ordering', '').split(','))):
+            query = query.annotate(participants_count=Count('participants'))
+        return query
+
+    @action(detail=True, methods=['POST'])
+    def add_participants(self, request, pk):
+        
+        event = self.get_object()
+        iduser_id = request.data.get('iduser', None)
+
+        if not iduser_id:
+            raise ValidationError("'iduser' field is required for this method")
+        
+        try:
+            uuid.UUID(iduser_id)
+        except ValueError:
+            raise ValidationError("'iduser' field must be valid UUIDV4")
+        
+        iduser = event.participants.filter(pk=iduser_id).first()
+
+        if iduser:
+            raise ValidationError("the iduser is already in the list of participants.")
+
+        iduser = IDUser.objects.filter(pk=iduser_id).first()
+
+        if not iduser:
+            raise ValidationError("iduser does not exists")
+
+        EventParticipant.objects.create(
+            event=event,
+            iduser=iduser,
+        )
+
+        return Response(status=200)
+
+class EventParticipantViewsets (
+        mixins.RetrieveModelMixin,
+        mixins.ListModelMixin, 
+        viewsets.GenericViewSet,
+    ):
+    serializer_class = EventParticipantSerializer
+    lookup_field = 'iduser'
+
+    filter_backends = (
+        filters.OrderingFilter,
+        filters.SearchFilter,
+    )
+    ordering_fields = (
+        'iduser__personal_info__id',
+        'date_joined',
+        'iduser__personal_info__last_name',
+    )
+    search_fields = (
+        'iduser__id',
+        'iduser__control_number',
+        'iduser__personal_info__first_name',
+        'iduser__personal_info__middle_name',
+        'iduser__personal_info__last_name',
+    )
+
+    def get_event(self):
+        event_pk = self.kwargs.get('event_pk')
+
+        try:
+            uuid.UUID(event_pk)
+        except ValueError:
+            raise Http404
+
+        event = get_object_or_404(Event, pk=event_pk)
+        return event
+
+    def get_queryset(self):
+        return EventParticipant.objects.filter(event=self.get_event())
+
+class EventDetailViewsets (
+        mixins.CreateModelMixin,
+        viewsets.GenericViewSet,
+    ):
+    serializer_class = EventDetailSerializer
+
+    def get_event(self):
+        event_pk = self.kwargs.get('event_pk')
+
+        event = get_object_or_404(Event, pk=event_pk)
+        return event    
+
+    def get_queryset(self):
+        return EventDetail.objects.filter(event=self.get_event())
+
+    def perform_create(self, serializer):
+        event = self.get_event()
+        serializer.save(event=event)
 
 class IDUserViewsets (viewsets.ModelViewSet):
     queryset = IDUser.objects.all()
