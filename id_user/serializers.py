@@ -1,5 +1,4 @@
 from dataclasses import fields
-from tkinter.tix import Tree
 from django.db import models
 from rest_framework import serializers
 from .models import (
