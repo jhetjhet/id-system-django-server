@@ -1,4 +1,3 @@
-from tkinter import CASCADE
 from django.db import models
 from uuid import uuid4
 from os.path import splitext
