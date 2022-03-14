@@ -1,3 +1,4 @@
+import django_heroku
 from .defaults import *
 
 from os import environ
@@ -12,3 +13,6 @@ DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
 AWS_ACCESS_KEY_ID = environ.get('AWS_ACCESS_KEY_ID')
 AWS_SECRET_ACCESS_KEY = environ.get('AWS_SECRET_ACCESS_KEY')
 AWS_STORAGE_BUCKET_NAME = environ.get('AWS_STORAGE_BUCKET_NAME')
+
+# Activate Django-Heroku.
+django_heroku.settings(locals())
