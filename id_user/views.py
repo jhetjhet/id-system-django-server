@@ -159,6 +159,8 @@ class IDUserViewsets (viewsets.ModelViewSet):
     queryset = IDUser.objects.all()
     serializer_class = IDUserSerializer
 
+    lookup_value_regex = CONTROL_NUMBER_PATTERN
+
     filter_backends = (
         filters.OrderingFilter,
         filters.SearchFilter,
