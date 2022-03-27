@@ -205,7 +205,7 @@ class IDUserViewsets (viewsets.ModelViewSet):
             photo=photo_img,
             signature=sig_img,
             full_name=fn,
-            control_no='123456789',
+            control_no=id_user_data.get('id'),
             position=id_user_data.get('personal_info').get('designation'),
             circle=id_user_data.get('personal_info').get('circle_name'),
             legion=id_user_data.get('personal_info').get('legion'),
