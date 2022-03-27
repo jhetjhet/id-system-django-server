@@ -6,6 +6,7 @@ from rest_framework import (
 )
 from rest_framework.serializers import ValidationError
 from .models import (
+    CONTROL_NUMBER_PATTERN,
     Event,
     EventDetail,
     EventParticipant,
@@ -76,10 +77,8 @@ class EventViewsets (viewsets.ModelViewSet):
         if not iduser_id:
             raise ValidationError("'iduser' field is required for this method")
         
-        try:
-            uuid.UUID(iduser_id)
-        except ValueError:
-            raise ValidationError("'iduser' field must be valid UUIDV4")
+        if not re.fullmatch(CONTROL_NUMBER_PATTERN, iduser_id):
+            raise ValidationError("invalid ID format")
         
         iduser = event.participants.filter(pk=iduser_id).first()
 
