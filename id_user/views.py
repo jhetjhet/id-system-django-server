@@ -182,12 +182,100 @@ class IDUserViewsets (viewsets.ModelViewSet):
     permission_classes = (
         permissions.IsAuthenticated,
     )
+    
+    @action(detail=True, methods=['GET'])
+    def getidfront(self, request, pk, *args, **kwargs):
+        id_user = get_object_or_404(IDUser, pk=pk)
+        
+        fn = f"{id_user.personal_info.first_name} {id_user.personal_info.middle_name} {id_user.personal_info.last_name}"
+
+        id_user_data = IDUserSerializer(id_user).data
+
+        if re.match(r'^http.+', id_user_data.get('personal_info').get('photo')):
+            photo_img = Image.open(requests.get(id_user_data.get('personal_info').get('photo'), stream=True).raw)
+            sig_img = Image.open(requests.get(id_user_data.get('personal_info').get('signature'), stream=True).raw)
+        else:
+            photo_img = Image.open(id_user.personal_info.photo.path)
+            sig_img = Image.open(id_user.personal_info.signature.path)
+
+        fe_ph_id = FraternalEaglePHID(
+            photo=photo_img,
+            signature=sig_img,
+            full_name=fn,
+            control_no=id_user_data.get('id'),
+            position=id_user_data.get('personal_info').get('designation'),
+            circle=id_user_data.get('personal_info').get('circle_name'),
+            legion=id_user_data.get('personal_info').get('legion'),
+        )
+
+        imf = fe_ph_id.make_front()
+
+        if not request.user.is_superuser:
+            logo = Image.open(Path.joinpath(settings.BASE_DIR, 'id_user/id_template/logo.png'))
+            logo.thumbnail((192, 192))
+            imf = add_watermark(imf, logo, 0.2)
+
+        imf = imf.convert('RGB')
+        byte_data = image_to_byte_io(imf, format='jpeg')
+
+        filename = f"{id_user.id}-ID-front.jpeg"
+        resp = FileResponse(byte_data, filename=filename)
+        resp.set_headers({
+            'Content-Type': 'image/jpeg',
+            'Content-Disposition': f"inline; filename=\"{filename}\"",
+        })
+
+        return resp
+
+    @action(detail=True, methods=['GET'])
+    def getidback(self, request, *args, **Kwargs):
+        id_user = self.get_object()
+        
+        fn = f"{id_user.personal_info.first_name} {id_user.personal_info.middle_name} {id_user.personal_info.last_name}"
+
+        id_user_data = IDUserSerializer(id_user).data
+
+        qr = generate_qr_for_user(fn, id_user.personal_info.contact_number, id_user.personal_info.photo.url, str(id_user.id))
+
+        fe_ph_id = FraternalEaglePHID(
+            address=id_user_data.get('personal_info').get('address'),
+            date_of_birth=id_user_data.get('personal_info').get('birth_date'),
+            mobile_no=id_user_data.get('personal_info').get('contact_number'),
+            sss_no=id_user_data.get('personal_info').get('sss_number'),
+            tin=id_user_data.get('personal_info').get('tin_number'),
+            philhealth=id_user_data.get('personal_info').get('philhealth_number'),
+            blood_type=id_user_data.get('personal_info').get('blood_type'),
+            contact_person=id_user_data.get('emergency_info').get('contact_person'),
+            contact_number=id_user_data.get('emergency_info').get('contact_person_number'),
+            contact_address=id_user_data.get('emergency_info').get('contact_person_address'),
+            qr=qr, # Image
+        )
+
+        imb = fe_ph_id.make_back()
+
+
+        if not request.user.is_superuser:
+            logo = Image.open(Path.joinpath(settings.BASE_DIR, 'id_user/id_template/logo.png'))
+            logo.thumbnail((192, 192))
+            imb = add_watermark(imb, logo, 0.2)
+
+        imb = imb.convert('RGB')
+        byte_data = image_to_byte_io(imb, format='jpeg')
+
+        filename = f"{id_user.id}-ID-back.jpeg"
+        resp = FileResponse(byte_data, filename=filename)
+        resp.set_headers({
+            'Content-Type': 'image/jpeg',
+            'Content-Disposition': f"inline; filename=\"{filename}\"",
+        })
+
+        return resp
 
     @action(detail=True, methods=['GET'])
     def getid(self, request, pk, *args, **kwargs):
 
         id_user = get_object_or_404(IDUser, pk=pk)
-
+        
         fn = f"{id_user.personal_info.first_name} {id_user.personal_info.middle_name} {id_user.personal_info.last_name}"
 
         id_user_data = IDUserSerializer(id_user).data
@@ -242,7 +330,6 @@ class IDUserViewsets (viewsets.ModelViewSet):
         cont = cont.convert('RGB')
         byte_data = image_to_byte_io(cont, format='jpeg')
 
-        # return Response()
         filename = f"{id_user.id}.jpeg"
         resp = FileResponse(byte_data, filename=filename)
         resp.set_headers({
