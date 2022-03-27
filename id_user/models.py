@@ -43,7 +43,7 @@ class IDUser (models.Model):
     register_date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.control_number
+        return self.id
 
 def id_photo_save_loc(instance, filename):
     _, ext = splitext(filename)
