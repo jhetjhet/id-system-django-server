@@ -170,24 +170,24 @@ class FraternalEaglePHID:
     font = str(Path.joinpath(settings.BASE_DIR, 'id_user/id_template/font.ttf'))
 
     def __init__(self,
-            photo,
-            signature,
-            full_name,
-            control_no,
-            position,
-            circle,
-            legion,
-            address,
-            date_of_birth,
-            mobile_no,
-            sss_no,
-            tin,
-            philhealth,
-            blood_type,
-            contact_person,
-            contact_number,
-            contact_address,
-            qr, # Image
+            photo=None,
+            signature=None,
+            full_name=None,
+            control_no=None,
+            position=None,
+            circle=None,
+            legion=None,
+            address=None,
+            date_of_birth=None,
+            mobile_no=None,
+            sss_no=None,
+            tin=None,
+            philhealth=None,
+            blood_type=None,
+            contact_person=None,
+            contact_number=None,
+            contact_address=None,
+            qr=None, # Image
         ):
         self.photo = photo
         self.signature = signature
